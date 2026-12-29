@@ -4,6 +4,7 @@ import { QueueProvider } from './context/QueueContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import CustomerDashboard from './pages/CustomerDashboard';
 
 function TempDashboard({ title }) {
   const { currentUser, logout } = useAuth();
@@ -38,7 +39,7 @@ export default function App() {
             path="/customer"
             element={
               <ProtectedRoute allowedRole="customer">
-                <TempDashboard title="Customer Dashboard" />
+                <CustomerDashboard />
               </ProtectedRoute>
             }
           />
