@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { QueueProvider } from './context/QueueContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -28,6 +29,7 @@ function TempDashboard({ title }) {
 export default function App() {
   return (
     <AuthProvider>
+      <QueueProvider> 
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
@@ -51,6 +53,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </BrowserRouter>
+      </QueueProvider>
     </AuthProvider>
   );
 }
