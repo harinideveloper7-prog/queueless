@@ -5,6 +5,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import CustomerDashboard from './pages/CustomerDashboard';
+import ProviderDashboard from './pages/ProviderDashboard';
 
 function TempDashboard({ title }) {
   const { currentUser, logout } = useAuth();
@@ -47,7 +48,7 @@ export default function App() {
             path="/provider"
             element={
               <ProtectedRoute allowedRole="provider">
-                <TempDashboard title="Provider Dashboard" />
+                <ProviderDashboard />
               </ProtectedRoute>
             }
           />
