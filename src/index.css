@@ -46,3 +46,55 @@ body {
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 var(--ink);
 }
+.ticket-stub {
+  position: relative;
+  background: var(--ticket-bg);
+  border: 1.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.ticket-stub::before,
+.ticket-stub::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  background: var(--paper-bg);
+  border: 1.5px solid var(--ink);
+  border-radius: 9999px;
+  transform: translateY(-50%);
+}
+.ticket-stub::before {
+  left: -10px;
+  clip-path: inset(0 0 0 48%);
+}
+.ticket-stub::after {
+  right: -10px;
+  clip-path: inset(0 48% 0 0);
+}
+
+.perforation {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--rule) 0px,
+    var(--rule) 7px,
+    transparent 7px,
+    transparent 13px
+  );
+  height: 1.5px;
+}
+
+@keyframes ticketDispense {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px) scaleY(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+.animate-dispense {
+  transform-origin: top center;
+  animation: ticketDispense 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
