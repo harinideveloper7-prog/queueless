@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --paper-bg: #f4f1ea;
+  --ticket-bg: #fffdf9;
+  --ink: #161513;
+  --ink-muted: #5c584f;
+  --rule: #d6cfc0;
+  --vermilion: #e04420;
+  --forest: #146349;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--paper-bg);
+  color: var(--ink);
+  background-image: radial-gradient(rgba(22, 21, 19, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.font-mono-ticket {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.ink-card {
+  background: var(--ticket-bg);
+  border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ink-btn {
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.ink-btn:hover:not(:disabled) {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 4.5px 0 var(--ink);
+}
+.ink-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
